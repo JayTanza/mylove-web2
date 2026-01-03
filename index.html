@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love Story</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        background: url("./images/bg.png") no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(245, 249, 240, 0.6) 0%,
+          rgba(232, 245, 224, 0.5) 50%,
+          rgba(223, 240, 216, 0.6) 100%
+        );
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Floating leaves animation */
+      .leaf {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(135deg, #8ba888 0%, #a8c5a5 100%);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        opacity: 0.6;
+        animation: fall linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-100px) rotate(0deg);
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Cute floating characters */
+      .character {
+        position: absolute;
+        font-size: 30px;
+        opacity: 0.7;
+        animation: float 6s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      /* Glowing orbs in background */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(139, 168, 136, 0.3) 0%,
+          transparent 70%
+        );
+        animation: pulse 4s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.8;
+        }
+      }
+
+      /* Intro page styles */
+      .intro-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: url("./images/bg.png") no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        transition: opacity 1s ease, transform 1s ease;
+        overflow: hidden;
+      }
+
+      .intro-page::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(245, 249, 240, 0.7) 0%,
+          rgba(232, 245, 224, 0.6) 50%,
+          rgba(223, 240, 216, 0.7) 100%
+        );
+        z-index: 0;
+      }
+
+      .intro-page.hidden {
+        opacity: 0;
+        transform: scale(0.9);
+        pointer-events: none;
+      }
+
+      /* Countdown timer */
+      .countdown-container {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
+        background: linear-gradient(
+          135deg,
+          rgba(253, 255, 248, 0.95) 0%,
+          rgba(248, 255, 245, 0.92) 100%
+        );
+        padding: 15px 30px;
+        border-radius: 50px;
+        border: 2px solid rgba(139, 168, 136, 0.4);
+        box-shadow: 0 10px 30px rgba(139, 168, 136, 0.3);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      .countdown-title {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: #6b8e6f;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin: 0;
+      }
+
+      .countdown-timer {
+        display: flex;
+        gap: 20px;
+        font-family: "Cinzel", serif;
+      }
+
+      .countdown-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .countdown-number {
+        font-size: 24px;
+        font-weight: 600;
+        color: #8ba888;
+        line-height: 1;
+      }
+
+      .countdown-label {
+        font-size: 11px;
+        color: #6b8e6f;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 4px;
+      }
+
+      /* Music control button */
+      .music-control {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 999;
+        background: linear-gradient(135deg, #8ba888 0%, #a8c5a5 100%);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 25px rgba(139, 168, 136, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        animation: musicPulse 2s ease-in-out infinite;
+      }
+
+      .music-control:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(139, 168, 136, 0.6);
+      }
+
+      .music-control.playing {
+        animation: musicPulse 2s ease-in-out infinite, spin 3s linear infinite;
+      }
+
+      @keyframes musicPulse {
+        0%,
+        100% {
+          box-shadow: 0 8px 25px rgba(139, 168, 136, 0.4);
+        }
+        50% {
+          box-shadow: 0 8px 35px rgba(139, 168, 136, 0.7);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .music-icon {
+        font-size: 28px;
+        color: white;
+      }
+
+      .sparkle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: linear-gradient(45deg, #8ba888, #a8c5a5, #ffffff);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(139, 168, 136, 0.8);
+        animation: sparkleFloat linear infinite;
+      }
+
+      @keyframes sparkleFloat {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* Question page */
+      .question-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: url("./images/bg.png") no-repeat center center fixed;
+        background-size: cover;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 99;
+        transition: opacity 1s ease;
+      }
+
+      .question-page::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(245, 249, 240, 0.7) 0%,
+          rgba(232, 245, 224, 0.6) 50%,
+          rgba(223, 240, 216, 0.7) 100%
+        );
+        z-index: 0;
+      }
+
+      .question-page.show {
+        display: flex;
+        animation: fadeIn 1s ease;
+      }
+
+      .question-page.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Game page */
+      .game-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: url("./images/bg.png") no-repeat center center fixed;
+        background-size: cover;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 98;
+        padding: 20px;
+      }
+
+      .game-page::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(245, 249, 240, 0.7) 0%,
+          rgba(232, 245, 224, 0.6) 50%,
+          rgba(223, 240, 216, 0.7) 100%
+        );
+        z-index: 0;
+      }
+
+      .game-page.show {
+        display: flex;
+        animation: fadeIn 1s ease;
+      }
+
+      .game-container {
+        background: rgba(253, 255, 248, 0.95);
+        padding: 30px;
+        border-radius: 20px;
+        border: 4px solid #8ba888;
+        box-shadow: 0 20px 60px rgba(139, 168, 136, 0.4);
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+
+      .game-title {
+        font-size: 24px;
+        color: #6b8e6f;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      .maze-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin: 20px 0;
+        max-width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .maze-cell {
+        aspect-ratio: 1;
+        background: white;
+        border: 3px solid #8ba888;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .maze-cell:hover:not(.wall) {
+        background: #e8f5e0;
+        transform: scale(1.05);
+      }
+
+      .maze-cell.wall {
+        background: #8ba888;
+        cursor: not-allowed;
+      }
+
+      .maze-cell.player {
+        background: #dff0d8;
+      }
+
+      .game-instructions {
+        text-align: center;
+        color: #6b8e6f;
+        margin-bottom: 15px;
+        font-size: 16px;
+      }
+
+      .game-result {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 18px;
+        color: #6b8e6f;
+        font-weight: bold;
+      }
+
+      .intro-content {
+        text-align: center;
+        padding: 60px 50px;
+        background: linear-gradient(
+          135deg,
+          rgba(253, 255, 248, 0.98) 0%,
+          rgba(248, 255, 245, 0.95) 100%
+        );
+        border: 1px solid rgba(139, 168, 136, 0.3);
+        border-radius: 30px;
+        box-shadow: 0 30px 80px rgba(139, 168, 136, 0.25),
+          0 10px 30px rgba(139, 168, 136, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        max-width: 700px;
+        animation: bounceIn 1.2s ease;
+        position: relative;
+        backdrop-filter: blur(10px);
+        z-index: 1;
+      }
+
+      .intro-content::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        border: 2px solid rgba(139, 168, 136, 0.2);
+        border-radius: 25px;
+        pointer-events: none;
+      }
+
+      .intro-content::after {
+        content: "✦";
+        position: absolute;
+        font-size: 24px;
+        color: #a8c5a5;
+        opacity: 0.6;
+      }
+
+      .intro-content::after {
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0.3);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .intro-title {
+        font-family: "Great Vibes", cursive;
+        font-size: 72px;
+        color: #6b8e6f;
+        font-weight: normal;
+        margin-bottom: 10px;
+        animation: glow 3s ease-in-out infinite;
+        line-height: 1.2;
+        text-shadow: 2px 2px 4px rgba(139, 168, 136, 0.2);
+      }
+
+      .intro-subtitle {
+        font-family: "Cinzel", serif;
+        font-size: 18px;
+        color: #8ba888;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        font-weight: 400;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 2px 2px 4px rgba(139, 168, 136, 0.2),
+            0 0 20px rgba(139, 168, 136, 0.3);
+        }
+        50% {
+          text-shadow: 2px 2px 4px rgba(139, 168, 136, 0.2),
+            0 0 30px rgba(139, 168, 136, 0.5), 0 0 40px rgba(168, 197, 165, 0.4);
+        }
+      }
+
+      .intro-name {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        color: #6b8e6f;
+        font-style: italic;
+        margin: 20px 0;
+        font-weight: 700;
+        animation: fadeIn 2s ease;
+        line-height: 1.4;
+      }
+
+      .intro-name.special {
+        font-family: "Great Vibes", cursive;
+        font-size: 56px;
+        color: #8ba888;
+        font-weight: normal;
+        margin: 15px 0 25px 0;
+      }
+
+      .intro-message {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        color: #6b8e6f;
+        font-style: italic;
+        margin: 25px 0;
+        line-height: 1.6;
+      }
+
+      .decorative-line {
+        width: 200px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #a8c5a5, transparent);
+        margin: 20px auto;
+        position: relative;
+      }
+
+      .decorative-line::before,
+      .decorative-line::after {
+        content: "❖";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #a8c5a5;
+        font-size: 12px;
+      }
+
+      .decorative-line::before {
+        left: -15px;
+      }
+
+      .decorative-line::after {
+        right: -15px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .intro-emoji {
+        position: absolute;
+        font-size: 40px;
+        animation: floatEmoji 3s ease-in-out infinite;
+        filter: drop-shadow(0 4px 8px rgba(139, 168, 136, 0.3));
+      }
+
+      @keyframes floatEmoji {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(10deg);
+        }
+      }
+
+      .start-btn {
+        margin-top: 35px;
+        background: linear-gradient(135deg, #8ba888 0%, #a8c5a5 100%);
+        color: white;
+        border: none;
+        padding: 18px 50px;
+        font-size: 20px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        letter-spacing: 2px;
+        transition: all 0.4s;
+        box-shadow: 0 8px 20px rgba(139, 168, 136, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        animation: pulse 2s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .start-btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      .start-btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .start-btn:hover {
+        background: linear-gradient(135deg, #6b8e6f 0%, #8ba888 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(139, 168, 136, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .start-btn span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 25px;
+      }
+
+      .choice-btn {
+        background: white;
+        color: #6b8e6f;
+        border: 3px solid #8ba888;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s;
+      }
+
+      .choice-btn:hover {
+        background: #8ba888;
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .choice-btn.yes {
+        background: #8ba888;
+        color: white;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .book {
+        width: 100%;
+        max-width: 800px;
+        height: 580px;
+        background: #fdfff8;
+        border: 6px solid transparent;
+        border-image: linear-gradient(
+            135deg,
+            #8ba888 0%,
+            #a8c5a5 50%,
+            #8ba888 100%
+          )
+          1;
+        border-radius: 12px;
+        box-shadow: 0 15px 50px rgba(139, 168, 136, 0.3),
+          inset 0 0 30px rgba(139, 168, 136, 0.1), 0 0 0 2px #a8c5a5;
+        display: flex;
+        margin-bottom: 20px;
+        overflow: visible;
+        position: relative;
+        padding: 8px;
+      }
+
+      .book::before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        left: -12px;
+        right: -12px;
+        bottom: -12px;
+        border: 2px dashed #a8c5a5;
+        border-radius: 16px;
+        opacity: 0.4;
+        z-index: -1;
+      }
+
+      .book-icon {
+        position: absolute;
+        font-size: 24px;
+        opacity: 0.7;
+        animation: iconFloat 3s ease-in-out infinite;
+        z-index: 5;
+      }
+
+      @keyframes iconFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-8px) rotate(5deg);
+        }
+      }
+
+      .book-corner {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        border: 3px solid #8ba888;
+        z-index: 5;
+      }
+
+      .book-corner.top-left {
+        top: -3px;
+        left: -3px;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 12px 0 0 0;
+      }
+
+      .book-corner.top-right {
+        top: -3px;
+        right: -3px;
+        border-left: none;
+        border-bottom: none;
+        border-radius: 0 12px 0 0;
+      }
+
+      .book-corner.bottom-left {
+        bottom: -3px;
+        left: -3px;
+        border-right: none;
+        border-top: none;
+        border-radius: 0 0 0 12px;
+      }
+
+      .book-corner.bottom-right {
+        bottom: -3px;
+        right: -3px;
+        border-left: none;
+        border-top: none;
+        border-radius: 0 0 12px 0;
+      }
+
+      .page {
+        flex: 1;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        transition: opacity 0.4s ease;
+        overflow: hidden;
+      }
+
+      .page-left {
+        border-right: 2px solid #e8f0e3;
+      }
+
+      .carousel-box {
+        width: 100%;
+        height: 230px;
+        margin-bottom: 15px;
+        position: relative;
+        overflow: hidden;
+        border: 4px solid #8ba888;
+        border-radius: 4px;
+        background: #f0f0f0;
+      }
+
+      .page-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        transition: opacity 0.8s ease-in-out;
+      }
+
+      .page-title {
+        font-size: 22px;
+        color: #6b8e6f;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .page-date {
+        font-size: 13px;
+        color: #8ba888;
+        font-style: italic;
+        margin-bottom: 10px;
+      }
+
+      .page-text {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #4a5d4a;
+      }
+
+      .heart {
+        color: #a8c5a5;
+        display: inline-block;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        padding-bottom: 10px;
+      }
+
+      .btn {
+        background: white;
+        border: 2px solid #8ba888;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        color: #6b8e6f;
+        font-weight: bold;
+        transition: 0.3s;
+        font-size: 14px;
+      }
+
+      .btn:hover:not(:disabled) {
+        background: #8ba888;
+        color: white;
+      }
+      .btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      /* MOBILE FIXES */
+      @media (max-width: 1000px) {
+        .book {
+          height: auto;
+          min-height: 450px;
+        }
+        .page-right {
+          display: none !important; /* Hide the second page entirely */
+        }
+        .page-left {
+          border-right: none;
+          padding: 20px;
+        }
+        .carousel-box {
+          height: 450px;
+        }
+        .container {
+          justify-content: flex-start;
+        }
+      }
+
+      /* Mobile responsive for intro page */
+      @media (max-width: 768px) {
+        .countdown-container {
+          top: 10px;
+          padding: 12px 20px;
+        }
+
+        .countdown-title {
+          font-size: 13px;
+        }
+
+        .countdown-timer {
+          gap: 12px;
+        }
+
+        .countdown-number {
+          font-size: 18px;
+        }
+
+        .countdown-label {
+          font-size: 9px;
+        }
+
+        .intro-content {
+          padding: 40px 30px;
+          max-width: 90%;
+        }
+
+        .intro-title {
+          font-size: 48px;
+        }
+
+        .intro-subtitle {
+          font-size: 14px;
+          letter-spacing: 3px;
+        }
+
+        .intro-name {
+          font-size: 28px;
+        }
+
+        .intro-name.special {
+          font-size: 38px;
+        }
+
+        .intro-message {
+          font-size: 16px;
+        }
+
+        .decorative-line {
+          width: 150px;
+        }
+
+        .start-btn {
+          padding: 15px 35px;
+          font-size: 16px;
+          letter-spacing: 1px;
+        }
+
+        .intro-emoji {
+          font-size: 30px !important;
+        }
+
+        .intro-content::before {
+          top: 10px;
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .countdown-container {
+          top: 8px;
+          padding: 10px 15px;
+          border-radius: 30px;
+        }
+
+        .countdown-title {
+          font-size: 11px;
+        }
+
+        .countdown-timer {
+          gap: 8px;
+        }
+
+        .countdown-number {
+          font-size: 16px;
+        }
+
+        .countdown-label {
+          font-size: 8px;
+        }
+
+        .music-control {
+          width: 50px;
+          height: 50px;
+          bottom: 20px;
+          right: 20px;
+        }
+
+        .music-icon {
+          font-size: 24px;
+        }
+
+        .intro-content {
+          padding: 30px 20px;
+        }
+
+        .intro-title {
+          font-size: 36px;
+        }
+
+        .intro-subtitle {
+          font-size: 12px;
+          letter-spacing: 2px;
+        }
+
+        .intro-name {
+          font-size: 22px;
+          margin: 15px 0;
+        }
+
+        .intro-name.special {
+          font-size: 32px;
+          margin: 10px 0 20px 0;
+        }
+
+        .intro-message {
+          font-size: 14px;
+          margin: 20px 0;
+        }
+
+        .decorative-line {
+          width: 120px;
+          margin: 15px auto;
+        }
+
+        .decorative-line::before,
+        .decorative-line::after {
+          font-size: 10px;
+        }
+
+        .start-btn {
+          padding: 12px 30px;
+          font-size: 14px;
+          margin-top: 25px;
+        }
+
+        .intro-emoji {
+          font-size: 24px !important;
+        }
+
+        /* Question page responsive */
+        .question-page .intro-content {
+          padding: 30px 20px;
+        }
+
+        .question-page .intro-title {
+          font-size: 28px !important;
+        }
+
+        .btn-group {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .choice-btn {
+          padding: 10px 25px;
+          font-size: 14px;
+        }
+
+        /* Game page responsive */
+        .game-container {
+          padding: 20px;
+        }
+
+        .game-title {
+          font-size: 20px;
+        }
+
+        .game-instructions {
+          font-size: 14px;
+        }
+
+        .maze-grid {
+          gap: 8px;
+          max-width: 300px;
+        }
+
+        .maze-cell {
+          font-size: 24px;
+        }
+
+        .game-result {
+          font-size: 16px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .intro-title {
+          font-size: 32px;
+        }
+
+        .intro-name {
+          font-size: 20px;
+        }
+
+        .intro-name.special {
+          font-size: 28px;
+        }
+
+        .intro-message {
+          font-size: 13px;
+        }
+
+        .start-btn {
+          padding: 10px 25px;
+          font-size: 13px;
+        }
+
+        .maze-grid {
+          gap: 6px;
+          max-width: 260px;
+        }
+
+        .maze-cell {
+          font-size: 20px;
+          border: 2px solid #8ba888;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="./images/music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Music Control Button -->
+    <div
+      class="music-control playing"
+      id="musicControl"
+      onclick="toggleMusic()"
+    >
+      <div class="music-icon" id="musicIcon">🎵</div>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div class="countdown-container">
+      <div class="countdown-title">💕 Our Anniversary 💕</div>
+      <div class="countdown-timer">
+        <div class="countdown-item">
+          <div class="countdown-number" id="days">0</div>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="hours">0</div>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="minutes">0</div>
+          <div class="countdown-label">Minutes</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="seconds">0</div>
+          <div class="countdown-label">Seconds</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro Page -->
+    <div class="intro-page" id="introPage">
+      <!-- Sparkle effects -->
+      <div id="sparklesContainer"></div>
+
+      <div
+        class="intro-emoji"
+        style="top: 10%; left: 10%; animation-delay: 0s; font-size: 50px"
+      >
+        🎂
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 15%; right: 12%; animation-delay: 0.5s; font-size: 45px"
+      >
+        🎈
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 75%; left: 15%; animation-delay: 1s; font-size: 48px"
+      >
+        🎉
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 70%; right: 10%; animation-delay: 1.5s; font-size: 52px"
+      >
+        💝
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 35%; left: 5%; animation-delay: 0.8s; font-size: 42px"
+      >
+        ✨
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 40%; right: 8%; animation-delay: 1.2s; font-size: 46px"
+      >
+        🌸
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 85%; left: 50%; animation-delay: 0.3s; font-size: 44px"
+      >
+        🎁
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 20%; left: 50%; animation-delay: 1.8s; font-size: 48px"
+      >
+        💕
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 50%; left: 3%; animation-delay: 0.6s; font-size: 40px"
+      >
+        🦋
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 55%; right: 5%; animation-delay: 1.4s; font-size: 43px"
+      >
+        🌺
+      </div>
+
+      <div class="intro-content">
+        <div class="intro-subtitle">✦ Celebrating ✦</div>
+        <div class="intro-title">Happy Birthday</div>
+        <div class="decorative-line"></div>
+        <div class="intro-name">My Love</div>
+        <div class="intro-name special">Rhea Mae Tampus</div>
+        <div class="decorative-line"></div>
+        <div class="intro-message">💚 This is your special day 💚</div>
+        <button class="start-btn" onclick="startStory()">
+          <span>Open Your Gift 🎁</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Question Page -->
+    <div class="question-page" id="questionPage">
+      <div class="intro-emoji" style="top: 15%; left: 15%; animation-delay: 0s">
+        💝
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 20%; right: 20%; animation-delay: 0.5s"
+      >
+        💕
+      </div>
+      <div class="intro-emoji" style="top: 70%; left: 20%; animation-delay: 1s">
+        ✨
+      </div>
+      <div
+        class="intro-emoji"
+        style="top: 65%; right: 15%; animation-delay: 1.5s"
+      >
+        🌸
+      </div>
+
+      <div class="intro-content">
+        <div class="intro-title" style="font-size: 36px">Hello My Love! 💕</div>
+        <div style="font-size: 24px; color: #6b8e6f; margin: 30px 0">
+          Do you want to see your gift?
+        </div>
+        <div class="btn-group">
+          <button class="choice-btn yes" onclick="startGame()">
+            Yes Please! 💚
+          </button>
+          <button class="choice-btn" onclick="showSadMessage()">
+            No Thanks
+          </button>
+        </div>
+        <div id="sadMessage" style="display: none; margin-top: 25px">
+          <div style="font-size: 20px; color: #8ba888; margin-bottom: 15px">
+            🥺 I promise you'll love it! 🥺
+          </div>
+          <button class="choice-btn yes" onclick="startGame()">
+            Try Again 💕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Page -->
+    <div class="game-page" id="gamePage">
+      <div class="game-container">
+        <div class="game-title">Help the Girl Reach Her Love! 💕</div>
+        <div class="game-instructions">
+          Click on the path to guide her to him!<br />
+          Avoid the walls 🚫
+        </div>
+        <div class="maze-grid" id="mazeGrid"></div>
+        <div class="game-result" id="gameResult"></div>
+      </div>
+    </div>
+
+    <!-- Floating leaves -->
+    <div id="leavesContainer"></div>
+
+    <!-- Cute floating characters -->
+    <div class="character" style="top: 10%; left: 5%; animation-delay: 0s">
+      💚
+    </div>
+    <div class="character" style="top: 20%; right: 8%; animation-delay: 1s">
+      🌿
+    </div>
+    <div class="character" style="top: 70%; left: 10%; animation-delay: 2s">
+      🍃
+    </div>
+    <div class="character" style="top: 60%; right: 15%; animation-delay: 3s">
+      💕
+    </div>
+    <div class="character" style="top: 40%; left: 3%; animation-delay: 1.5s">
+      ✨
+    </div>
+    <div class="character" style="top: 80%; right: 5%; animation-delay: 2.5s">
+      🌸
+    </div>
+
+    <!-- Glowing orbs -->
+    <div
+      class="orb"
+      style="
+        width: 200px;
+        height: 200px;
+        top: 15%;
+        left: 10%;
+        animation-delay: 0s;
+      "
+    ></div>
+    <div
+      class="orb"
+      style="
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        right: 15%;
+        animation-delay: 2s;
+      "
+    ></div>
+    <div
+      class="orb"
+      style="
+        width: 180px;
+        height: 180px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 1s;
+      "
+    ></div>
+
+    <div class="container">
+      <div class="book">
+        <!-- Decorative corner brackets -->
+        <div class="book-corner top-left"></div>
+        <div class="book-corner top-right"></div>
+        <div class="book-corner bottom-left"></div>
+        <div class="book-corner bottom-right"></div>
+
+        <!-- Floating icons around the book -->
+        <div
+          class="book-icon"
+          style="top: -15px; left: 10%; animation-delay: 0s"
+        >
+          💝
+        </div>
+        <div
+          class="book-icon"
+          style="top: -15px; right: 10%; animation-delay: 0.5s"
+        >
+          💕
+        </div>
+        <div
+          class="book-icon"
+          style="bottom: -15px; left: 15%; animation-delay: 1s"
+        >
+          🌸
+        </div>
+        <div
+          class="book-icon"
+          style="bottom: -15px; right: 15%; animation-delay: 1.5s"
+        >
+          ✨
+        </div>
+        <div
+          class="book-icon"
+          style="top: 20%; left: -25px; animation-delay: 0.3s"
+        >
+          💚
+        </div>
+        <div
+          class="book-icon"
+          style="top: 50%; left: -25px; animation-delay: 0.8s"
+        >
+          🍃
+        </div>
+        <div
+          class="book-icon"
+          style="bottom: 20%; left: -25px; animation-delay: 1.3s"
+        >
+          🌿
+        </div>
+        <div
+          class="book-icon"
+          style="top: 20%; right: -25px; animation-delay: 0.6s"
+        >
+          💖
+        </div>
+        <div
+          class="book-icon"
+          style="top: 50%; right: -25px; animation-delay: 1.1s"
+        >
+          🦋
+        </div>
+        <div
+          class="book-icon"
+          style="bottom: 20%; right: -25px; animation-delay: 1.6s"
+        >
+          🌺
+        </div>
+
+        <div class="page page-left" id="leftContainer">
+          <div class="carousel-box">
+            <img id="leftImg" class="page-image" src="" alt="Memory" />
+          </div>
+          <div class="page-title" id="leftTitle"></div>
+          <div class="page-date" id="leftDate"></div>
+          <div class="page-text" id="leftText"></div>
+        </div>
+
+        <div class="page page-right" id="rightContainer">
+          <div class="carousel-box">
+            <img id="rightImg" class="page-image" src="" alt="Memory" />
+          </div>
+          <div class="page-title" id="rightTitle"></div>
+          <div class="page-date" id="rightDate"></div>
+          <div class="page-text" id="rightText"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="prevBtn" onclick="changeSpread(-1)">
+          ← Previous
+        </button>
+        <button class="btn" id="nextBtn" onclick="changeSpread(1)">
+          Next →
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const memories = [
+        {
+          left: {
+            title: "Our Story Begins",
+            date: "The First Chapter",
+            imgDir: "couple1",
+            text: "Every love story is beautiful, but ours is my favorite. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "The Day We Met",
+            date: "A Magic Moment",
+            imgDir: "couple2",
+            text: "You walked into my life and made it infinitely better. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our First Date",
+            date: "Heart Racing",
+            imgDir: "couple3",
+            text: "The way you smiled that day is forever etched in my memory. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Falling in Love",
+            date: "The Realization",
+            imgDir: "couple4",
+            text: "It was in the quiet moments I knew you were the one. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our First Kiss",
+            date: "Magic",
+            imgDir: "couple5",
+            text: "Time stood still in that perfect moment. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Discovering You",
+            date: "Soulmates",
+            imgDir: "couple6",
+            text: "Learning your quirks made me love you even more. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "First Trip",
+            date: "Adventures",
+            imgDir: "couple7",
+            text: "Exploring the world is better with you by my side. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Late Night Talks",
+            date: "Star Gazing",
+            imgDir: "couple8",
+            text: "Sharing dreams until the sun came up. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "The Proposal",
+            date: "A Promise",
+            imgDir: "couple9",
+            text: "My heart was pounding, but your 'Yes' was everything. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Our Future",
+            date: "Dreaming Big",
+            imgDir: "couple10",
+            text: "Building a life together, one brick at a time. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Wedding Day",
+            date: "I Do",
+            imgDir: "couple11",
+            text: "The happiest day of my life, becoming yours forever. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "First Dance",
+            date: "Our Song",
+            imgDir: "couple12",
+            text: "Swaying with you, the rest of the world vanished. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "The Small Things",
+            date: "Every Day",
+            imgDir: "couple13",
+            text: "Coffee in the morning and holding hands. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Stay Strong",
+            date: "Our Bond",
+            imgDir: "couple14",
+            text: "Facing life's storms together made us unbreakable. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Growth",
+            date: "Side by Side",
+            imgDir: "couple15",
+            text: "You inspire me to be the best version of myself. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Magic in Ordinary",
+            date: "Sundays",
+            imgDir: "couple16",
+            text: "Even grocery shopping is fun when I'm with you. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Unwritten Pages",
+            date: "To Come",
+            imgDir: "couple17",
+            text: "I can't wait for the adventures we haven't had yet. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Growing Old",
+            date: "Forever",
+            imgDir: "couple18",
+            text: "I'll love you until my very last breath. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Grateful",
+            date: "Thank You",
+            imgDir: "couple19",
+            text: "Thank you for being my light and my love. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "To My Wife",
+            date: "Endless Story",
+            imgDir: "couple20",
+            text: "Our story has no ending. Forever and always. <span class='heart'>♥</span><span class='heart'>♥</span>",
+          },
+        },
+      ];
+
+      let currentSpread = 0;
+      let leftImgIdx = 1;
+      let rightImgIdx = 1;
+      let carouselInterval;
+
+      // Maze game variables
+      let playerPos = 0;
+      const goalPos = 24;
+      const mazeLayout = [
+        0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1,
+        0,
+      ]; // 0 = path, 1 = wall
+
+      // Create falling leaves
+      function createLeaves() {
+        const leavesContainer = document.getElementById("leavesContainer");
+        for (let i = 0; i < 15; i++) {
+          const leaf = document.createElement("div");
+          leaf.className = "leaf";
+          leaf.style.left = Math.random() * 100 + "%";
+          leaf.style.animationDuration = Math.random() * 5 + 8 + "s";
+          leaf.style.animationDelay = Math.random() * 5 + "s";
+          leavesContainer.appendChild(leaf);
+        }
+      }
+
+      // Create sparkles
+      function createSparkles() {
+        const sparklesContainer = document.getElementById("sparklesContainer");
+        for (let i = 0; i < 30; i++) {
+          const sparkle = document.createElement("div");
+          sparkle.className = "sparkle";
+          sparkle.style.left = Math.random() * 100 + "%";
+          sparkle.style.animationDuration = Math.random() * 3 + 4 + "s";
+          sparkle.style.animationDelay = Math.random() * 5 + "s";
+          sparklesContainer.appendChild(sparkle);
+        }
+      }
+
+      createLeaves();
+      createSparkles();
+
+      // Background Music Auto-play
+      const bgMusic = document.getElementById("bgMusic");
+      const musicControl = document.getElementById("musicControl");
+      const musicIcon = document.getElementById("musicIcon");
+
+      // Try to auto-play on page load
+      window.addEventListener("load", () => {
+        bgMusic.play().catch(() => {
+          // If autoplay is blocked, wait for any user interaction
+          document.body.addEventListener(
+            "click",
+            () => {
+              bgMusic.play();
+              musicControl.classList.add("playing");
+            },
+            { once: true }
+          );
+        });
+      });
+
+      // Also try to play immediately
+      bgMusic.play().catch(() => {
+        // Autoplay blocked, will play on first interaction
+      });
+
+      function toggleMusic() {
+        if (bgMusic.paused) {
+          bgMusic.play();
+          musicControl.classList.add("playing");
+          musicIcon.textContent = "🎵";
+        } else {
+          bgMusic.pause();
+          musicControl.classList.remove("playing");
+          musicIcon.textContent = "🔇";
+        }
+      }
+
+      // Countdown Timer
+      function updateCountdown() {
+        const anniversaryDate = new Date("June 4, 2026 00:00:00").getTime();
+        const now = new Date().getTime();
+        const distance = anniversaryDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+
+        if (distance < 0) {
+          document.getElementById("days").textContent = "0";
+          document.getElementById("hours").textContent = "0";
+          document.getElementById("minutes").textContent = "0";
+          document.getElementById("seconds").textContent = "0";
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      function startStory() {
+        document.getElementById("introPage").classList.add("hidden");
+        setTimeout(() => {
+          document.getElementById("introPage").style.display = "none";
+          document.getElementById("questionPage").classList.add("show");
+        }, 1000);
+      }
+
+      function showSadMessage() {
+        document.getElementById("sadMessage").style.display = "block";
+      }
+
+      function startGame() {
+        document.getElementById("questionPage").classList.add("hidden");
+        setTimeout(() => {
+          document.getElementById("questionPage").style.display = "none";
+          document.getElementById("gamePage").classList.add("show");
+          initMaze();
+        }, 500);
+      }
+
+      function initMaze() {
+        const grid = document.getElementById("mazeGrid");
+        grid.innerHTML = "";
+        playerPos = 0;
+
+        for (let i = 0; i < 25; i++) {
+          const cell = document.createElement("div");
+          cell.className = "maze-cell";
+
+          if (mazeLayout[i] === 1) {
+            cell.classList.add("wall");
+            cell.innerHTML = "🚫";
+          } else if (i === 0) {
+            cell.classList.add("player");
+            cell.innerHTML = "👧";
+          } else if (i === goalPos) {
+            cell.innerHTML = "🧑";
+          } else {
+            cell.innerHTML = "";
+          }
+
+          cell.onclick = () => movePlayer(i);
+          grid.appendChild(cell);
+        }
+      }
+
+      function movePlayer(targetPos) {
+        if (mazeLayout[targetPos] === 1) {
+          document.getElementById("gameResult").innerHTML =
+            "🚫 Oops! That's a wall! Try another way!";
+          return;
+        }
+
+        const currentRow = Math.floor(playerPos / 5);
+        const currentCol = playerPos % 5;
+        const targetRow = Math.floor(targetPos / 5);
+        const targetCol = targetPos % 5;
+
+        const rowDiff = Math.abs(targetRow - currentRow);
+        const colDiff = Math.abs(targetCol - currentCol);
+
+        if (
+          (rowDiff === 1 && colDiff === 0) ||
+          (rowDiff === 0 && colDiff === 1)
+        ) {
+          const cells = document.querySelectorAll(".maze-cell");
+          cells[playerPos].classList.remove("player");
+          cells[playerPos].innerHTML = "";
+
+          playerPos = targetPos;
+
+          if (playerPos === goalPos) {
+            cells[playerPos].innerHTML = "👧🧑💕";
+            document.getElementById("gameResult").innerHTML =
+              "🎉 You did it! They're together! 💕";
+            setTimeout(proceedToBook, 2000);
+          } else {
+            cells[playerPos].classList.add("player");
+            cells[playerPos].innerHTML = "👧";
+            document.getElementById("gameResult").innerHTML = "✨ Keep going!";
+          }
+        } else {
+          document.getElementById("gameResult").innerHTML =
+            "⚠️ You can only move to adjacent cells!";
+        }
+      }
+
+      function proceedToBook() {
+        document.getElementById("gamePage").style.opacity = "0";
+        setTimeout(() => {
+          document.getElementById("gamePage").style.display = "none";
+        }, 1000);
+      }
+
+      function updatePage() {
+        const data = memories[currentSpread];
+
+        document.getElementById("leftTitle").innerText = data.left.title;
+        document.getElementById("leftDate").innerText = data.left.date;
+        document.getElementById("leftText").innerHTML = data.left.text;
+
+        document.getElementById("rightTitle").innerText = data.right.title;
+        document.getElementById("rightDate").innerText = data.right.date;
+        document.getElementById("rightText").innerHTML = data.right.text;
+
+        leftImgIdx = 1;
+        rightImgIdx = 1;
+        loadNextImg("leftImg", data.left.imgDir, leftImgIdx);
+        loadNextImg("rightImg", data.right.imgDir, rightImgIdx);
+
+        document.getElementById("prevBtn").disabled = currentSpread === 0;
+        document.getElementById("nextBtn").disabled =
+          currentSpread === memories.length - 1;
+
+        startCarousel();
+      }
+
+      function loadNextImg(elementId, folder, index) {
+        const img = document.getElementById(elementId);
+        const testImg = new Image();
+        const path = `./images/${folder}/${index}.jpg`;
+
+        testImg.onload = function () {
+          img.style.opacity = 0;
+          setTimeout(() => {
+            img.src = path;
+            img.style.opacity = 1;
+          }, 400);
+        };
+
+        testImg.onerror = function () {
+          if (elementId === "leftImg") leftImgIdx = 1;
+          else rightImgIdx = 1;
+          img.src = `./images/${folder}/1.jpg`;
+        };
+
+        testImg.src = path;
+      }
+
+      function startCarousel() {
+        clearInterval(carouselInterval);
+        carouselInterval = setInterval(() => {
+          leftImgIdx++;
+          rightImgIdx++;
+          loadNextImg(
+            "leftImg",
+            memories[currentSpread].left.imgDir,
+            leftImgIdx
+          );
+          loadNextImg(
+            "rightImg",
+            memories[currentSpread].right.imgDir,
+            rightImgIdx
+          );
+        }, 4000);
+      }
+
+      function changeSpread(step) {
+        currentSpread += step;
+        updatePage();
+        window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll up on mobile for better view
+      }
+
+      updatePage();
+    </script>
+  </body>
+</html>
